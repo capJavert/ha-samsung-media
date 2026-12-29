@@ -13,3 +13,15 @@ with the HTTPS JSON-RPC API on port 1516. TV integration is future work.
 - Do not change existing integrations, automations or dashboards without approval.
 - Back up existing files in ignored `ha-tools/backups/` before changes.
 - Do not commit, push, tag, publish, or bump the manifest version unless asked.
+
+## Testing changes that affect HA controls or the UI
+
+- After offline checks, ask for a focused live test before recommending an
+  update or calling a user-facing fix confirmed. Describe the controls affected,
+  any playback interruption, and how the original state will be restored.
+- An explicit approval for that exact test is sufficient; do not ask again.
+  Permission to edit code alone does not authorize hardware tests.
+- Keep live tests narrow and restore the original state. Do not send power,
+  volume, input, mute or app commands outside the approved test scope.
+- Distinguish mocked/offline results, direct device tests and full HA/UI
+  verification. If live testing is unavailable, state that it remains unverified.
