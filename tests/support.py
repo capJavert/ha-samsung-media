@@ -27,6 +27,9 @@ class FakeSoundbar:
         self.setter_mode = "normal"
         self.ignore_keys = False
         self.ignore_input = False
+        self.input_read_lag = 0
+        self._stale_input_reads = 0
+        self._previous_source = self.source
         self.ignore_power = False
         self.ignore_mute = False
         self.reject_once = None
@@ -68,7 +71,12 @@ class FakeSoundbar:
             return {"result": {"power": self.power}}
         if method == "inputSelectControl":
             if "inputSource" in params and not self.ignore_input:
+                self._previous_source = self.source
                 self.source = params["inputSource"]
+                self._stale_input_reads = self.input_read_lag
+            elif "inputSource" not in params and self._stale_input_reads:
+                self._stale_input_reads -= 1
+                return {"result": {"inputSource": self._previous_source}}
             return {"result": {"inputSource": self.source}}
         if method == "volumeControl":
             if self.setter_mode == "unsupported":

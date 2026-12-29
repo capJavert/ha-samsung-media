@@ -16,6 +16,8 @@ MAX_REPLY_BYTES = 65536
 MAX_VOLUME_STEPS = 25
 REQUEST_SECONDS = 4
 OPERATION_SECONDS = 25
+SOURCE_CONFIRM_ATTEMPTS = 5
+SOURCE_CONFIRM_DELAY = 0.5
 
 
 class SoundbarError(Exception):
@@ -240,10 +242,13 @@ class SoundbarClient:
     async def _select_source(self, source: str) -> SoundbarState:
         wire = self._arc_id if source == "TV ARC" else SOURCE_IDS[source]
         await self._call("inputSelectControl", inputSource=wire)
-        state = await self._state()
-        if state.source != source:
-            raise NotConfirmed("The soundbar did not confirm the requested input.")
-        return state
+        for attempt in range(SOURCE_CONFIRM_ATTEMPTS):
+            if attempt:
+                await asyncio.sleep(SOURCE_CONFIRM_DELAY)
+            state = await self._state()
+            if state.source == source:
+                return state
+        raise NotConfirmed("The soundbar did not confirm the requested input.")
 
     async def select_source(self, source: str) -> SoundbarState:
         if source not in SOURCE_IDS:

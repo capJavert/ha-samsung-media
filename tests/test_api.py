@@ -161,6 +161,36 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(api.NotConfirmed):
             await self.client.select_source("D.IN")
 
+    async def test_input_change_waits_for_delayed_readback_without_resending(self):
+        self.device.input_read_lag = 2
+        with patch.object(api, "SOURCE_CONFIRM_DELAY", 0):
+            state = await self.client.select_source("D.IN")
+        self.assertEqual(state.source, "D.IN")
+        writes = [p for m, p in self.device.calls
+                  if m == "inputSelectControl" and "inputSource" in p]
+        self.assertEqual(len(writes), 1)
+
+    async def test_next_input_waits_without_advancing_twice(self):
+        self.device.input_read_lag = 2
+        with patch.object(api, "SOURCE_CONFIRM_DELAY", 0):
+            state = await self.client.next_input()
+        self.assertEqual(state.source, "HDMI1")
+        writes = [p for m, p in self.device.calls
+                  if m == "inputSelectControl" and "inputSource" in p]
+        self.assertEqual(len(writes), 1)
+
+    async def test_input_confirmation_stops_after_bounded_reads(self):
+        self.device.input_read_lag = 100
+        with patch.object(api, "SOURCE_CONFIRM_DELAY", 0):
+            with self.assertRaises(api.NotConfirmed):
+                await self.client.select_source("D.IN")
+        reads = [p for m, p in self.device.calls
+                 if m == "inputSelectControl" and "inputSource" not in p]
+        self.assertLessEqual(len(reads), 5)
+        writes = [p for m, p in self.device.calls
+                  if m == "inputSelectControl" and "inputSource" in p]
+        self.assertEqual(len(writes), 1)
+
     async def test_invalid_input_is_not_sent(self):
         with self.assertRaises(ValueError):
             await self.client.select_source("HDMI2")

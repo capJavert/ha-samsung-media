@@ -26,6 +26,8 @@ move. Each operation has a 25-second deadline.
 
 Device changes can take time. An action reported as unconfirmed may still have
 changed hardware; the next poll reconciles the displayed state.
+Input changes allow five confirmation reads, spaced half a second apart,
+without repeating the input command.
 
 ## Requirements
 
