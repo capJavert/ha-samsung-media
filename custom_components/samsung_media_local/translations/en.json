@@ -1,0 +1,23 @@
+{
+  "title": "Samsung Media Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a Samsung soundbar",
+        "description": "Enter the soundbar's LAN IP address. IP Control must already be enabled. Setup authenticates locally and reads status; it does not change power, volume or input. This draft cannot turn the soundbar on.",
+        "data": {"host": "IP address"}
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a LAN IP address, without a scheme, port or path.",
+      "cannot_connect": "Could not read the soundbar. Check its address and that IP Control is enabled."
+    },
+    "abort": {"already_configured": "This address is already configured."}
+  },
+  "services": {
+    "next_input": {
+      "name": "Next input",
+      "description": "Read the current input and select the next one in the soundbar profile."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "domain": "samsung_media_local",
+  "name": "Samsung Media Local",
+  "version": "0.1.0",
+  "config_flow": true,
+  "codeowners": [],
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": []
+}

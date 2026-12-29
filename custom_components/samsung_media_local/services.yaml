@@ -1,0 +1,7 @@
+next_input:
+  name: Next input
+  description: Read the current input and select the next one in the soundbar profile.
+  target:
+    entity:
+      integration: samsung_media_local
+      domain: media_player

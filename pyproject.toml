@@ -1,0 +1,9 @@
+[project]
+name = "ha-samsung-media"
+version = "0.1.0"
+description = "A minimal local Samsung soundbar integration for Home Assistant"
+requires-python = ">=3.14"
+dependencies = []
+
+# This is copied into HA's custom_components, not installed with pip.
+# Tests use unittest. No build system or development packages are needed.
