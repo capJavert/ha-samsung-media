@@ -3,8 +3,12 @@
   "name": "Samsung Media Local",
   "version": "0.1.0",
   "config_flow": true,
-  "codeowners": [],
+  "codeowners": [
+    "@capJavert"
+  ],
   "integration_type": "device",
   "iot_class": "local_polling",
-  "requirements": []
+  "requirements": [],
+  "documentation": "https://github.com/capJavert/ha-samsung-media",
+  "issue_tracker": "https://github.com/capJavert/ha-samsung-media/issues"
 }

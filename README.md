@@ -46,6 +46,17 @@ python3.14 -m compileall -q custom_components tests
 Tests use synthetic responses and a fake HTTP session, with no network or
 credential access. Adapter tests use HA interface doubles, not a real HA runtime.
 
+## HACS installation
+
+1. In HACS, open **⋮ → Custom repositories**.
+2. Add `https://github.com/capJavert/ha-samsung-media`, type **Integration**.
+3. Find **Samsung Media Local**, download it, and restart Home Assistant.
+4. Open **Settings → Devices & services → Add integration → Samsung Media Local**.
+5. Enter the soundbar's reserved LAN IP address. IP Control must already be enabled.
+
+HACS downloads the default branch; no release or additional packages are needed.
+Back up your HA configuration before installation.
+
 ## Manual installation
 
 1. Back up your HA configuration before changes.
